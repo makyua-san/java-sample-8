@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <ui:param name="pageTitle" value="メニュー"/>
+
+    <ui:define name="content">
+        <h:panelGroup layout="block" styleClass="hero">
+            <p class="hero-lead">いらっしゃいませ！歌いたい曲を選んでください。</p>
+        </h:panelGroup>
+
+        <div class="menu-grid">
+            <h:link outcome="/pages/songSearch" styleClass="menu-card menu-song">
+                <span class="menu-icon">🎵</span>
+                <span class="menu-title">曲名検索</span>
+                <span class="menu-desc">曲名・よみがなで探す</span>
+            </h:link>
+
+            <h:link outcome="/pages/artistSearch" styleClass="menu-card menu-artist">
+                <span class="menu-icon">🎤</span>
+                <span class="menu-title">歌手検索</span>
+                <span class="menu-desc">歌手名から探す</span>
+            </h:link>
+
+            <h:link outcome="/pages/history" styleClass="menu-card menu-history">
+                <span class="menu-icon">📜</span>
+                <span class="menu-title">履歴</span>
+                <span class="menu-desc">歌った曲を確認</span>
+            </h:link>
+
+            <h:link outcome="/pages/score" styleClass="menu-card menu-score">
+                <span class="menu-icon">⭐</span>
+                <span class="menu-title">採点</span>
+                <span class="menu-desc">歌唱を採点する</span>
+            </h:link>
+        </div>
+    </ui:define>
+</ui:composition>

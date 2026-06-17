@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <ui:param name="pageTitle" value="歌手検索"/>
+
+    <ui:define name="content">
+        <h2 class="page-title">🎤 歌手検索</h2>
+
+        <h:form styleClass="search-form">
+            <h:inputText value="#{artistSearchBean.keyword}" styleClass="search-input"
+                         pt:placeholder="歌手名を入力"
+                         xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"/>
+            <h:commandButton value="検索" action="#{artistSearchBean.search}" styleClass="btn btn-primary"/>
+        </h:form>
+
+        <h:form>
+            <h:panelGroup layout="block" styleClass="artist-list">
+                <ui:repeat value="#{artistSearchBean.artists}" var="artist">
+                    <h:commandLink value="#{artist}" action="#{artistSearchBean.selectArtist(artist)}"
+                                   styleClass="artist-chip"/>
+                </ui:repeat>
+            </h:panelGroup>
+        </h:form>
+
+        <h:form>
+            <h:panelGroup rendered="#{not empty artistSearchBean.selectedArtist}">
+                <h3 class="sub-title">#{artistSearchBean.selectedArtist} の曲</h3>
+            </h:panelGroup>
+
+            <h:dataTable value="#{artistSearchBean.results}" var="song" styleClass="song-table"
+                         rendered="#{not empty artistSearchBean.results}"
+                         headerClass="th" rowClasses="row-odd,row-even">
+                <h:column>
+                    <f:facet name="header">曲番号</f:facet>
+                    <span class="code">#{song.code}</span>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">曲名</f:facet>
+                    #{song.title}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">ジャンル</f:facet>
+                    <span class="genre">#{song.genre}</span>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">予約</f:facet>
+                    <h:commandButton value="予約" action="#{artistSearchBean.play(song)}"
+                                     styleClass="btn btn-reserve"/>
+                </h:column>
+            </h:dataTable>
+        </h:form>
+    </ui:define>
+</ui:composition>

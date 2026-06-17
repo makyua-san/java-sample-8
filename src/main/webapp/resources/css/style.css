@@ -1,0 +1,319 @@
+/* カラオケ デンモク サンプル スタイル */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Meiryo", system-ui, sans-serif;
+    background: #0d1030;
+    color: #f5f5f5;
+}
+
+.denmoku {
+    max-width: 920px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #15183f 0%, #0d1030 100%);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ヘッダー */
+.denmoku-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 16px 20px;
+    background: linear-gradient(90deg, #e6007e, #6a00b8);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.denmoku-header .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+}
+
+.logo-mark {
+    color: #ffe600;
+}
+
+.header-sub {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ナビ */
+.denmoku-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.denmoku-nav a {
+    padding: 8px 14px;
+    border-radius: 20px;
+    color: #f5f5f5;
+    text-decoration: none;
+    font-size: 0.9rem;
+    background: rgba(255, 255, 255, 0.08);
+    transition: background 0.15s;
+}
+
+.denmoku-nav a:hover {
+    background: #e6007e;
+}
+
+/* メイン */
+.denmoku-main {
+    flex: 1;
+    padding: 20px;
+}
+
+.page-title {
+    margin-top: 0;
+    color: #ffe600;
+}
+
+.sub-title {
+    color: #ff8ad0;
+}
+
+/* メニュー（メインページ） */
+.hero-lead {
+    font-size: 1.1rem;
+    text-align: center;
+    margin: 8px 0 24px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.menu-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 28px 16px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.menu-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(230, 0, 126, 0.4);
+}
+
+.menu-icon {
+    font-size: 2.4rem;
+}
+
+.menu-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.menu-desc {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.menu-song   { border-color: #ff5bb0; }
+.menu-artist { border-color: #5bc0ff; }
+.menu-history{ border-color: #ffd45b; }
+.menu-score  { border-color: #8aff5b; }
+
+/* 検索フォーム */
+.search-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.search-input {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(0, 0, 0, 0.25);
+    color: #fff;
+    font-size: 1rem;
+}
+
+/* ボタン */
+.btn {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: #fff;
+}
+
+.btn-primary  { background: #e6007e; }
+.btn-reserve  { background: #2196f3; }
+.btn-score    { background: #43a047; }
+.btn-danger   { background: #b00020; }
+
+.btn:hover {
+    filter: brightness(1.12);
+}
+
+/* テーブル */
+.song-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.song-table .th {
+    background: rgba(230, 0, 126, 0.35);
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+}
+
+.song-table td {
+    padding: 10px 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.row-odd  { background: rgba(255, 255, 255, 0.02); }
+.row-even { background: rgba(255, 255, 255, 0.06); }
+
+.code {
+    font-family: "Courier New", monospace;
+    color: #ffe600;
+}
+
+.genre {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    background: rgba(91, 192, 255, 0.25);
+}
+
+/* 歌手チップ */
+.artist-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.artist-chip {
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: rgba(91, 192, 255, 0.18);
+    color: #cfeaff;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.artist-chip:hover {
+    background: #5bc0ff;
+    color: #06203a;
+}
+
+/* 採点 */
+.score-panel {
+    text-align: center;
+    padding: 24px;
+    margin-bottom: 20px;
+    border-radius: 16px;
+    background: radial-gradient(circle at 50% 0, rgba(138, 255, 91, 0.18), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(138, 255, 91, 0.4);
+}
+
+.score-song {
+    font-size: 1.1rem;
+    color: #cfeaff;
+}
+
+.score-big {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #8aff5b;
+    line-height: 1.1;
+}
+
+.score-unit {
+    font-size: 1.4rem;
+    margin-left: 4px;
+}
+
+.score-rank {
+    font-size: 1.3rem;
+    color: #ffe600;
+}
+
+.score-value {
+    color: #8aff5b;
+    font-weight: bold;
+}
+
+.score-none {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* メッセージ・状態 */
+.messages {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+}
+
+.msg-info, .msg-warn, .msg-error {
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.msg-info  { background: rgba(33, 150, 243, 0.2);  border-left: 4px solid #2196f3; }
+.msg-warn  { background: rgba(255, 193, 7, 0.2);   border-left: 4px solid #ffc107; }
+.msg-error { background: rgba(176, 0, 32, 0.25);   border-left: 4px solid #b00020; }
+
+.empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+}
+
+.action-bar {
+    margin-top: 16px;
+    text-align: right;
+}
+
+.hint {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* フッター */
+.denmoku-footer {
+    padding: 14px 20px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.5);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
